@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible Carousel Buttons</title>
+  <style>
+    :root {
+      --ink: #1b1b1b;
+      --page: #fbfaf6;
+      --slide: #e6f0e1;
+      --focus: #0b57d0;
+      --muted: #6b6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin: 0 0 .5rem;
+    }
+
+    h2 {
+      font-size: 1.375rem;
+      margin: 0;
+      padding: 1rem 1rem 0;
+    }
+
+    .note {
+      margin: 0 0 1.5rem;
+      max-width: 60ch;
+    }
+
+    .carousel {
+      border: 2px solid var(--ink);
+      border-radius: .5rem;
+      background: var(--slide);
+    }
+
+    .carousel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .75rem 1rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .carousel-count {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .carousel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .carousel-btn svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      stroke: currentColor;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .carousel-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .carousel-btn[aria-disabled="true"] {
+      border-style: dashed;
+      border-color: var(--muted);
+      color: var(--muted);
+      background: #e9e9e9;
+      cursor: not-allowed;
+    }
+
+    .slide {
+      padding: 1.25rem 1rem 1.5rem;
+    }
+
+    .slide h3 {
+      margin: 0 0 .5rem;
+      font-size: 1.25rem;
+    }
+
+    .slide p {
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (forced-colors: active) {
+      .carousel-btn {
+        border-color: ButtonText;
+      }
+
+      .carousel-btn:focus-visible {
+        outline-color: Highlight;
+      }
+
+      .carousel-btn[aria-disabled="true"] {
+        border-color: GrayText;
+        color: GrayText;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="main">
+
+    <h1>Accessible Carousel Buttons!</h1>
+    <p class="note">This is a proposed fix to Yerba Buena Garden's carousel buttons.
+      These buttons work for screen reader and low vision users.
+    </p>
+
+    <section class="carousel" aria-labelledby="carousel-title">
+      <h2 id="carousel-title">Seasonal garden notes</h2>
+
+      <div class="carousel-controls" id="controls" hidden>
+
+        <button type="button" class="carousel-btn" id="prev-btn" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 5 8 12l7 7" />
+          </svg>
+        </button>
+
+        <p class="carousel-count" id="count">Slide 1 of 4</p>
+
+        <button type="button" class="carousel-btn" id="next-btn" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+      </div>
+
+      <p class="visually-hidden" id="status" role="status"></p>
+
+      <div id="slides">
+
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <h3>Spring: bulbs and blossoms</h3>
+          <p>Tulips and daffodils open along the main path, and the cherry trees are in bloom for about two weeks.</p>
+        </div>
+
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+          <h3>Summer: shade and water</h3>
+          <p>The fountain court stays cool in the afternoon, and the shaded benches are the quietest place to sit.</p>
+        </div>
+
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+          <h3>Autumn: leaves and pumpkins</h3>
+          <p>Maples turn red by late October. A small plant sale runs on the first weekend of the month.</p>
+        </div>
+
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+          <h3>Winter: lights and evergreens</h3>
+          <p>The evergreen walk is lit after sunset, and the greenhouse is open for warm-weather plants.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('#slides .slide'));
+      var prev = document.getElementById('prev-btn');
+      var next = document.getElementById('next-btn');
+      var count = document.getElementById('count');
+      var status = document.getElementById('status');
+      var controls = document.getElementById('controls');
+      var index = 0;
+
+      function setUnavailable(button, off) {
+        if (off) { button.setAttribute('aria-disabled', 'true'); }
+        else { button.removeAttribute('aria-disabled'); }
+      }
+
+      function show(n, announce) {
+        index = n;
+        slides.forEach(function (slide, k) { slide.hidden = (k !== index); });
+        count.textContent = 'Slide ' + (index + 1) + ' of ' + slides.length;
+        setUnavailable(prev, index === 0);
+        setUnavailable(next, index === slides.length - 1);
+        if (announce) {
+          var place = index === 0 ? ' (first slide)' : index === slides.length - 1 ? ' (last slide)' : '';
+          status.textContent = 'Slide ' + (index + 1) + ' of ' + slides.length + place + ': ' +
+            slides[index].querySelector('h3').textContent;
+        }
+      }
+
+      prev.addEventListener('click', function () {
+        if (prev.getAttribute('aria-disabled') === 'true') { return; }
+        show(index - 1, true);
+      });
+      next.addEventListener('click', function () {
+        if (next.getAttribute('aria-disabled') === 'true') { return; }
+        show(index + 1, true);
+      });
+
+      controls.hidden = false;
+      show(0, false);
+    })();
+    
+  </script>
+  
+</body>
+
+</html>
